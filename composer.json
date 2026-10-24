@@ -1,0 +1,32 @@
+{
+  "name": "avisaas/ti-ext-twofactor",
+  "version": "1.3.0",
+  "license": "proprietary",
+  "type": "tastyigniter-package",
+  "description": "Two Factor Authentication for TastyIgniter",
+  "authors": [
+    {
+      "name": "Avisaas"
+    }
+  ],
+  "require": {
+    "avisaas/ti-ext-connector": "^1.3.1",
+    "pragmarx/google2fa-laravel": "^2.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "Avisaas\\TwoFactor\\": "src/"
+    }
+  },
+  "extra": {
+    "tastyigniter-extension": {
+      "code": "avisaas.twofactor",
+      "name": "Two Factor Authentication",
+      "icon": {
+        "class": "fa fa-lock",
+        "color": "#fff",
+        "backgroundColor": "#02586F"
+      }
+    }
+  }
+}
