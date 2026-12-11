@@ -48,12 +48,6 @@ class UpstreamExtension extends BaseExtension
 
         
         User::extend(function ($model) {
-            $model->mergeFillable([
-                'two_factor_enabled',
-                'two_factor_type',
-                'two_factor_secret',
-                'two_factor_verified_at',
-            ]);
             $model->mergeCasts(['two_factor_enabled' => 'boolean']);
 
             $model->bindEvent('model.beforeSave', function () use ($model) {
@@ -66,12 +60,6 @@ class UpstreamExtension extends BaseExtension
 
         
         Customer::extend(function ($model) {
-            $model->mergeFillable([
-                'two_factor_enabled',
-                'two_factor_type',
-                'two_factor_secret',
-                'two_factor_verified_at',
-            ]);
             $model->mergeCasts(['two_factor_enabled' => 'boolean']);
 
             $model->bindEvent('model.beforeSave', function () use ($model) {
@@ -194,11 +182,8 @@ class UpstreamExtension extends BaseExtension
                 
                 $ctrl->addDynamicMethod('edit_onSetupRunMigrations', function () {
                     try {
-                        \Artisan::call('migrate', [
-                            '--path'  => 'extensions/avisaas/twofactor/database/migrations',
-                            '--force' => true,
-                        ]);
-                        return ['success' => true, 'message' => 'Migrations ran successfully.', 'output' => trim(\Artisan::output())];
+                        resolve(\Igniter\System\Classes\UpdateManager::class)->setLogsOutput($output = new \Symfony\Component\Console\Output\BufferedOutput)->migrateExtension('avisaas.twofactor');
+                        return ['success' => true, 'message' => 'Migrations ran successfully.', 'output' => trim($output->fetch())];
                     } catch (\Throwable $e) {
                         return ['success' => false, 'message' => $e->getMessage()];
                     }

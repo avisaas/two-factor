@@ -96,14 +96,11 @@ class Settings extends Model
     public function onSetupRunMigrations(): array
     {
         try {
-            Artisan::call('migrate', [
-                '--path'  => 'extensions/avisaas/twofactor/database/migrations',
-                '--force' => true,
-            ]);
+            resolve(\Igniter\System\Classes\UpdateManager::class)->setLogsOutput($output = new \Symfony\Component\Console\Output\BufferedOutput)->migrateExtension('avisaas.twofactor');
 
             return [
                 'message' => 'Migrations ran successfully.',
-                'output'  => trim(Artisan::output()),
+                'output'  => trim($output->fetch()),
             ];
         } catch (\Exception $e) {
             return response()->json(['message' => 'Migration failed: ' . $e->getMessage()], 500)->getData(true);
